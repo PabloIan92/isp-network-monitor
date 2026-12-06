@@ -2,6 +2,10 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://www.python.org/)
+[![Live RouterOS Auditor](https://img.shields.io/badge/Live%20Tool-MikroTik%20.rsc%20Auditor-f59e0b)](https://pabloian92.github.io/isp-network-monitor/)
+
+> **Try the Free Zero-Credentials MikroTik `.rsc` Security & WISP Auditor (100% in-browser, CSP `connect-src 'none'`):**
+> **[https://pabloian92.github.io/isp-network-monitor/](https://pabloian92.github.io/isp-network-monitor/)** · Automate via **[Apify Standby MCP ($0.05/audit)](https://apify.com/pabloian92/mcp-isp-network-auditor)**
 
 A lightweight, multi-vendor network monitoring dashboard and polling daemon designed for WISP (fixed wireless) and FTTH (fiber) infrastructure.
 

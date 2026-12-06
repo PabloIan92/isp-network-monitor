@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>MikroTik RouterOS Security &amp; WISP Auditor — 100% Local .rsc Scanner</title>
+  <meta name="description" content="Audit MikroTik RouterOS .rsc exports for open DNS resolvers, exposed Winbox/SSH/API, weak SNMP, missing WAN drop rules, and leaked passwords — 100% locally in your browser with zero uploads.">
+  <link rel="canonical" href="https://pabloian92.github.io/isp-network-monitor/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta property="og:title" content="MikroTik RouterOS Security &amp; WISP Auditor">
+  <meta property="og:description" content="Paste any RouterOS .rsc export locally (CSP connect-src none). Catch DDoS DNS amplification, exposed Winbox, public SNMP, and generate a safe-mode hardening script.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pabloian92.github.io/isp-network-monitor/">
+  <meta property="og:image" content="https://pabloian92.github.io/isp-network-monitor/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MikroTik RouterOS Security & WISP Auditor",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://pabloian92.github.io/isp-network-monitor/",
+    "description": "Zero-credentials client-side MikroTik RouterOS .rsc security and WISP reliability auditor with instant safe-mode hardening script generation."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ROS</span>
+      <div>
+        <div class="brand-title">MikroTik RouterOS Auditor</div>
+        <div class="brand-sub">ISP / WISP Security &amp; Hardening Console</div>
+      </div>
+    </div>
+    <div class="trust-pill">100% Local · Zero Telemetry · CSP Locked</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Audit MikroTik <code>.rsc</code> exports before a tower gets owned.</h1>
+      <p>Paste any RouterOS v6/v7 <code>/export hide-sensitive</code> config. Runs 10 deterministic ISP security &amp; reliability checks locally in your browser—zero network calls, automatic secret redaction, instant safe-mode hardening patch.</p>
+      <div class="sample-bar">
+        <button type="button" class="btn btn-amber" data-sample="leakyWispTower">Load Leaky WISP Tower</button>
+        <button type="button" class="btn btn-ghost" data-sample="cpeDefault">Load Unsecured Edge CPE</button>
+        <button type="button" class="btn btn-ghost" data-sample="hardenedCore">Load Hardened Core (100)</button>
+        <label class="btn btn-ghost file-btn">
+          Upload .rsc
+          <input id="fileInput" type="file" accept=".rsc,.txt,.conf" class="hidden">
+        </label>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>RouterOS Configuration (.rsc)</h2>
+          <div class="head-actions">
+            <button type="button" id="btnAudit" class="btn btn-primary">Run Audit</button>
+            <button type="button" id="btnClear" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+        <div id="dropzone" class="dropzone">
+          <textarea id="rscInput" class="editor" spellcheck="false" aria-label="MikroTik RouterOS export text" placeholder="# Paste /export hide-sensitive output or drop a .rsc file here..."></textarea>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Security &amp; Reliability Report</h2>
+          <div class="head-actions">
+            <button type="button" id="btnCopyFix" class="btn btn-amber">Copy Hardening .rsc</button>
+            <button type="button" id="btnCopyMd" class="btn btn-ghost">Copy Markdown</button>
+          </div>
+        </div>
+
+        <div class="score-strip">
+          <div class="score-ring">
+            <span id="scoreValue">--</span>
+            <small>/ 100</small>
+          </div>
+          <div class="score-meta">
+            <div class="grade-row">
+              <span id="gradeBadge" class="grade-badge">--</span>
+              <span id="fileLabel" class="muted">router.rsc</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-card"><strong id="statCrit">0</strong><span>Critical</span></div>
+              <div class="stat-card"><strong id="statHigh">0</strong><span>High</span></div>
+              <div class="stat-card"><strong id="statMed">0</strong><span>Medium</span></div>
+              <div class="stat-card"><strong id="statRules">0</strong><span>FW Rules</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="findingsList" class="finding-list" aria-live="polite"></div>
+
+        <div class="fix-section">
+          <h3>Generated Hardening Patch (<code>Ctrl+X</code> Safe Mode Recommended)</h3>
+          <pre id="fixOutput" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <h2>Scale from one router to your entire WISP fleet</h2>
+      <div class="cta-grid">
+        <article class="cta-card">
+          <h3>AI Agent / Fleet Automation (MCP)</h3>
+          <p>Run automated RouterOS security audits, CIDR overlap checks, and NOC ROI calculations inside Claude, Cursor, or n8n via Apify Standby MCP.</p>
+          <a class="btn btn-primary" href="https://apify.com/pabloian92/mcp-isp-network-auditor" target="_blank" rel="noopener noreferrer">Run on Apify ($0.05/audit)</a>
+        </article>
+        <article class="cta-card">
+          <h3>Open-Source Multi-Vendor NOC</h3>
+          <p>Unify MikroTik, AirControl, Netonix, EdgeSwitch, SwOS, and OLTCloud monitoring in one lightweight Flask + SQLite dashboard.</p>
+          <a class="btn btn-ghost" href="https://github.com/PabloIan92/isp-network-monitor" target="_blank" rel="noopener noreferrer">View GitHub Repo</a>
+        </article>
+        <article class="cta-card">
+          <h3>72h WISP NOC &amp; Alerting Pilot</h3>
+          <p>Need automated SNMP/MikroTik tower alerts, outage correlation, and zero-loss webhook alerting deployed on your infrastructure?</p>
+          <a class="btn btn-amber" href="https://pabloian92.github.io/netops-automation-global/" target="_blank" rel="noopener noreferrer">Explore NetOps Pilot</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by <a href="https://github.com/PabloIan92" target="_blank" rel="noopener noreferrer">Pablo Ian Laurino</a> · 100% browser-side static analysis · Zero router credentials leave your device.</p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

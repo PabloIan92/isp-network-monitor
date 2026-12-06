@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#090d12"/>
+  <rect x="48" y="48" width="1104" height="534" rx="16" fill="#111821" stroke="#1b2533" stroke-width="2"/>
+  <rect x="88" y="92" width="320" height="38" rx="19" fill="#1b2533"/>
+  <text x="248" y="117" text-anchor="middle" font-family="monospace" font-size="16" fill="#10b981">100% LOCAL · CSP CONNECT-SRC NONE</text>
+  <text x="88" y="220" font-family="system-ui, sans-serif" font-size="54" font-weight="700" fill="#e6edf3">MikroTik RouterOS</text>
+  <text x="88" y="286" font-family="system-ui, sans-serif" font-size="54" font-weight="700" fill="#f59e0b">Security &amp; WISP Auditor</text>
+  <text x="88" y="356" font-family="system-ui, sans-serif" font-size="26" fill="#8b9cb3">Audit .rsc exports locally for open DNS amplification, Winbox/SSH exposure,</text>
+  <text x="88" y="394" font-family="system-ui, sans-serif" font-size="26" fill="#8b9cb3">public SNMP, missing WAN drops, and cleartext secrets — instant safe-mode patch.</text>
+  <text x="88" y="520" font-family="monospace" font-size="22" fill="#38bdf8">pabloian92.github.io/isp-network-monitor/</text>
+</svg>
