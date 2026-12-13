@@ -1,15 +1,14 @@
-# isp-network-monitor
+# ISP & WISP Multi-Vendor Network Monitor (MikroTik, Ubiquiti, Netonix & GPON)
+
+Stop checking five separate browser tabs when a tower loses AC power, a backup battery drops below 24V, or an SFP optical link degrades. Built for **WISP, FTTH, and NOC DevOps teams**, `isp-network-monitor` runs a single self-contained Python + SQLite WAL polling daemon and dark-mode Flask dashboard that monitors MikroTik RouterOS, Ubiquiti AirMax/EdgeSwitch, Netonix tower switches, SwOS, and GPON OLTs in under 60 seconds with zero external database servers.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://www.python.org/)
-[![Live RouterOS Auditor](https://img.shields.io/badge/Live%20Tool-MikroTik%20.rsc%20Auditor-f59e0b)](https://pabloian92.github.io/isp-network-monitor/)
+[![Live RouterOS Auditor](https://img.shields.io/badge/Live%20Tool-MikroTik%20.rsc%20Auditor-f59e0b)](https://pabloian92.github.io/isp-network-monitor/?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)
 
-> **Try the Free Zero-Credentials MikroTik `.rsc` Security & WISP Auditor (100% in-browser, CSP `connect-src 'none'`):**
-> **[https://pabloian92.github.io/isp-network-monitor/](https://pabloian92.github.io/isp-network-monitor/)** · Automate via **[Apify Standby MCP ($0.05/audit)](https://apify.com/pabloian92/mcp-isp-network-auditor)**
-
-A lightweight, multi-vendor network monitoring dashboard and polling daemon designed for WISP (fixed wireless) and FTTH (fiber) infrastructure.
-
-Instead of keeping five separate browser tabs open to check MikroTik routers, Ubiquiti radios, Netonix tower switches, EdgeSwitches, SwOS devices, and GPON OLTs, this project collects health and physical telemetry into a single-pane status board that refreshes automatically.
+- **Try Free In-Browser MikroTik `.rsc` Security Auditor (`$0`, CSP `connect-src 'none'`):** [pabloian92.github.io/isp-network-monitor](https://pabloian92.github.io/isp-network-monitor/?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)
+- **Automate RouterOS & Subnet Audits in Cursor / Claude (Apify MCP, `$0.05/audit`):** [apify.com/pabloian92/mcp-isp-network-auditor](https://apify.com/pabloian92/mcp-isp-network-auditor?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)
+- **Zero-Loss Outage Webhook Intake (`$99` Blueprint / `$499` 72h DFY):** [pablian.gumroad.com/l/dtczmd](https://pablian.gumroad.com/l/dtczmd?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)
 
 > **Note**: También disponible en español: [README en Español](README.es.md).
 
@@ -86,6 +85,30 @@ python3 src/demo.py
 
 Open `http://localhost:8090` in your browser. You will see the live dashboard populated with realistic telemetry (redundant PSU voltages, SFP optical levels, wireless link counts, and temperature trends).
 
+### Sample JSON Telemetry Output (`/api/state`)
+
+Verified payload returned by the demo Flask backend (`python3 src/demo.py`):
+
+```json
+{
+  "Router-Core": {
+    "cpu_percent": 14.5,
+    "board_temp_c": 41.0,
+    "psu1_voltage": 24.2,
+    "psu2_voltage": 24.1,
+    "uptime_seconds": 2592000,
+    "sfp1_link_status": "up",
+    "sfp1_rx_power_dbm": -6.4
+  },
+  "Router-Distribution-1": {
+    "cpu_percent": 26.0,
+    "board_temp_c": 46.5,
+    "voltage": 23.9,
+    "uptime_seconds": 1209600
+  }
+}
+```
+
 ### Running Tests
 
 Automated tests verify API responses, topology sanitization, and state serialization:
@@ -146,17 +169,44 @@ Check status with `systemctl status monitoreo-poller`.
 
 ## Hardware Documentation
 
-Detailed notes, authentications quirks, and real-world tips for each supported platform:
+Detailed notes, authentication quirks, and real-world tips for each supported platform:
 
-- [docs/mikrotik.md](docs/mikrotik.md) — RouterOS SSH commands, RouterOS v6 vs v7 health parsing, dual PSU monitoring.
-- [docs/aircontrol.md](docs/aircontrol.md) — Ubiquiti AirControl session auth, antenna grouping, SNR thresholds.
-- [docs/netonix.md](docs/netonix.md) — Netonix WS series form-based authentication, fan RPM monitoring, thermal limits.
-- [docs/oltcloud.md](docs/oltcloud.md) — GPON OLT integration, ONU status tracking (`Online`, `LOS`, `Power Fail`), optical power levels.
-- [docs/edgeswitch.md](docs/edgeswitch.md) — Ubiquiti EdgeSwitch session tokens, interface error counters.
-- [docs/swos.md](docs/swos.md) — MikroTik SwOS digest authentication and binary telemetry structures.
+- [docs/mikrotik.md](docs/mikrotik.md): RouterOS SSH commands, RouterOS v6 vs v7 health parsing, dual PSU monitoring.
+- [docs/aircontrol.md](docs/aircontrol.md): Ubiquiti AirControl session auth, antenna grouping, SNR thresholds.
+- [docs/netonix.md](docs/netonix.md): Netonix WS series form-based authentication, fan RPM monitoring, thermal limits.
+- [docs/oltcloud.md](docs/oltcloud.md): GPON OLT integration, ONU status tracking (`Online`, `LOS`, `Power Fail`), optical power levels.
+- [docs/edgeswitch.md](docs/edgeswitch.md): Ubiquiti EdgeSwitch session tokens, interface error counters.
+- [docs/swos.md](docs/swos.md): MikroTik SwOS digest authentication and binary telemetry structures.
+
+---
+
+## Pricing & Connected NOC Automation Stack
+
+`isp-network-monitor` and the in-browser MikroTik `.rsc` auditor are **100% free (MIT License, local-first, zero-credentials)**. When your NOC or WISP team wants automated CI/agent audits or zero-loss outage triage:
+
+| Tool / Upgrade | Best For | Pricing |
+| :--- | :--- | :--- |
+| **ISP Network Monitor + Browser `.rsc` Auditor** | Self-hosted dashboard & local RouterOS security checks | **Free (`$0`)** · MIT License |
+| **[Network Ops Auditor MCP (Apify)](https://apify.com/pabloian92/mcp-isp-network-auditor?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)** | Automated RouterOS `/export` audits & IPv4 CIDR overlap checks in Cursor/Claude | **`$0.03-$0.05/audit`** Pay-Per-Event (`$5/mo` free tier covers 100 audits) |
+| **[n8n Outage Triage Blueprint (MIT)](https://github.com/PabloIan92/n8n-production-blueprints)** | Flap-suppression cooldown & Tier-1 NOC ticket routing (`02-isp-mikrotik-outage-triage-noc.json`) | **Free (`$0`)** · MIT License |
+| **[Webhook DLQ Shield (Gumroad)](https://pablian.gumroad.com/l/dtczmd?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)** | Zero-loss FastAPI + SQLite WAL alert/webhook intake with SHA-256 dedupe & replay | **`$99` Blueprint** / **`$499` 72h DFY** |
+| **[n8n AI & Revenue 12-Workflow Pack](https://pablian.gumroad.com/l/zvzqmv?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro)** | 12 hardened production n8n automation templates with retries & watchdogs | **`$39` one-time** · MIT License |
+
+---
+
+## FAQ & Limitations
+
+### Does the in-browser MikroTik `.rsc` auditor upload my router config anywhere?
+No. The [live browser auditor](https://pabloian92.github.io/isp-network-monitor/?utm_source=github&utm_medium=readme&utm_campaign=isp-monitor-cro) runs 100% client-side under `Content-Security-Policy: connect-src 'none'`. Zero data leaves your browser and no credentials are ever requested.
+
+### Will polling spam my MikroTik or switch authentication logs?
+No. `poller_daemon.py` reuses persistent SSH sessions and HTTP auth tokens across poll cycles, finishing a typical WISP fleet poll in under 3 seconds using read-only accounts.
+
+### Can this replace full SNMP graphing like Zabbix or LibreNMS?
+It is built to complement or replace heavy stacks when tower switches (SwOS, Netonix) have broken SNMP MIBs or congested backhauls drop UDP packets. For long-term per-interface bandwidth billing graphs, pair it with your existing NetFlow/SNMP collector.
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE) — free to use, modify, and adapt for your own infrastructure.
+This project is licensed under the [MIT License](LICENSE): free to use, modify, and adapt for your own infrastructure.
